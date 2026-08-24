@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мақсат - 50 жас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown-dark:#5C4033;
+    --brown-mid:#6E5343;
+    --brown-soft:#8a7160;
+    --cream:#FBF8F3;
+    --cream-2:#F5EFE6;
+    --line:#d9cdbd;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--cream);
+    color:var(--brown-dark);
+    font-family:'Cormorant Garamond', serif;
+    overflow-x:hidden;
+  }
+
+  .page{
+    max-width:520px;
+    margin:0 auto;
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 85% 8%, rgba(140,110,85,0.06), transparent 45%),
+      radial-gradient(ellipse at 10% 95%, rgba(140,110,85,0.06), transparent 45%),
+      var(--cream);
+  }
+
+  section{
+    position:relative;
+    padding:70px 32px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  /* ---------- Floral corner decorations (calla-lily style petals) ---------- */
+  .petal{
+    position:absolute;
+    opacity:0.9;
+    pointer-events:none;
+    z-index:0;
+  }
+  .petal svg{ display:block; width:100%; height:100%; }
+
+  .petal.top-right{ top:-40px; right:-60px; width:230px; height:300px; transform:rotate(8deg); }
+  .petal.bottom-left{ bottom:-50px; left:-70px; width:220px; height:290px; transform:rotate(-172deg); }
+  .petal.top-left-small{ top:-20px; left:-40px; width:130px; height:170px; transform:rotate(-25deg); opacity:0.6;}
+  .petal.bottom-right-small{ bottom:-30px; right:-30px; width:150px; height:190px; transform:rotate(160deg); opacity:0.6;}
+
+  section > *{ position:relative; z-index:1; }
+
+  /* ---------- Typography ---------- */
+  .script{
+    font-family:'Pinyon Script', cursive;
+    color:var(--brown-dark);
+    line-height:1.25;
+  }
+
+  .eyebrow{
+    font-family:'Playfair Display', serif;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-size:13px;
+    color:var(--brown-soft);
+    margin-bottom:6px;
+  }
+
+  h1.script{ font-size:52px; margin:0 0 8px; }
+  h2.script{ font-size:44px; margin:0 0 18px; }
+  h3.script{ font-size:34px; margin:0 0 14px; }
+
+  p{
+    font-size:19px;
+    line-height:1.65;
+    margin:0 0 14px;
+    color:#4a3a30;
+  }
+
+  .divider{
+    width:56px;
+    height:1px;
+    background:var(--brown-soft);
+    margin:22px auto;
+    opacity:0.6;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero-title{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:15px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--brown-soft);
+    margin-bottom:26px;
+  }
+  .hero-name{
+    font-family:'Pinyon Script', cursive;
+    font-size:64px;
+    color:var(--brown-dark);
+    margin:0 0 6px;
+  }
+  .hero-age{
+    font-family:'Playfair Display', serif;
+    font-size:22px;
+    letter-spacing:0.08em;
+    color:var(--brown-mid);
+    margin-bottom:30px;
+  }
+  .scroll-hint{
+    margin-top:40px;
+    font-size:24px;
+    color:var(--brown-soft);
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); opacity:0.55; }
+    50%{ transform:translateY(8px); opacity:1; }
+  }
+
+  /* ---------- Countdown ---------- */
+  .countdown{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    margin:26px 0 8px;
+  }
+  .cd-item{ display:flex; flex-direction:column; align-items:center; }
+  .cd-circle{
+    width:58px;
+    height:58px;
+    border:1px solid var(--brown-soft);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Playfair Display', serif;
+    font-size:20px;
+    color:var(--brown-dark);
+    background:rgba(255,255,255,0.4);
+  }
+  .cd-label{
+    margin-top:8px;
+    font-size:13px;
+    letter-spacing:0.05em;
+    color:var(--brown-soft);
+  }
+
+  /* ---------- Calendar ---------- */
+  .calendar{
+    width:100%;
+    max-width:340px;
+    border-collapse:collapse;
+    margin:6px auto 0;
+    font-family:'Playfair Display', serif;
+  }
+  .calendar th{
+    font-size:13px;
+    font-weight:500;
+    color:var(--brown-mid);
+    padding-bottom:10px;
+    letter-spacing:0.05em;
+  }
+  .calendar td{
+    padding:8px 0;
+    font-size:16px;
+    color:#5a4c40;
+  }
+  .calendar td.highlight{
+    position:relative;
+  }
+  .calendar td.highlight span{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    border:1px solid var(--brown-dark);
+    border-radius:50%;
+  }
+  .time-big{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:26px;
+    color:var(--brown-soft);
+    margin-top:26px;
+  }
+
+  /* ---------- Venue / map ---------- */
+  .pill-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--brown-mid);
+    color:#fff;
+    border:none;
+    padding:13px 30px;
+    border-radius:25px;
+    font-family:'Playfair Display', serif;
+    font-size:13px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    text-decoration:none;
+    margin-top:20px;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:0 4px 14px rgba(94,64,51,0.25);
+  }
+  .pill-btn:hover{ transform:translateY(-2px); }
+
+  /* ---------- RSVP form ---------- */
+  form{ width:100%; max-width:360px; }
+  .field{ text-align:left; margin-bottom:20px; }
+  .field label{
+    display:block;
+    font-family:'Playfair Display', serif;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--brown-mid);
+    margin-bottom:8px;
+  }
+  .field input[type="text"]{
+    width:100%;
+    padding:13px 18px;
+    border:1px solid var(--brown-soft);
+    border-radius:20px;
+    background:rgba(255,255,255,0.6);
+    font-family:'Cormorant Garamond', serif;
+    font-size:17px;
+    color:var(--brown-dark);
+    outline:none;
+  }
+  .field input[type="text"]:focus{
+    border-color:var(--brown-dark);
+    box-shadow:0 0 0 3px rgba(92,64,51,0.08);
+  }
+  .radio-group{ text-align:left; margin-bottom:26px; }
+  .radio-option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+    font-size:16px;
+    color:#4a3a30;
+    cursor:pointer;
+  }
+  .radio-option input{ accent-color:var(--brown-dark); width:16px; height:16px; }
+  .submit-btn{
+    width:100%;
+    background:var(--brown-mid);
+    color:#fff;
+    border:none;
+    padding:15px 0;
+    border-radius:25px;
+    font-family:'Playfair Display', serif;
+    font-size:14px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:transform .2s ease;
+  }
+  .submit-btn:hover{ transform:translateY(-2px); }
+  .submit-btn:disabled{ opacity:0.6; cursor:default; transform:none; }
+
+  .status-msg{
+    margin-top:16px;
+    font-size:15px;
+    min-height:20px;
+    color:var(--brown-mid);
+  }
+
+  footer{
+    text-align:center;
+    padding:26px 20px 34px;
+    font-size:12px;
+    letter-spacing:0.05em;
+    color:#b3a494;
+  }
+
+  .watermark{
+    text-align:center;
+    padding:0 20px 30px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:#c3b3a1;
+  }
+
+  @media (max-width:380px){
+    h1.script{ font-size:42px; }
+    .hero-name{ font-size:52px; }
+    .cd-circle{ width:48px; height:48px; font-size:17px; }
+    .countdown{ gap:10px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ HERO ============ -->
+  <section id="hero">
+    <div class="petal top-right">
+      <svg viewBox="0 0 200 260" fill="none"><path d="M100 10C60 60 30 120 40 180C46 214 70 240 100 250C130 240 154 214 160 180C170 120 140 60 100 10Z" fill="url(#g1)" stroke="#c9b8a4" stroke-width="1"/><path d="M100 250V60" stroke="#c9b8a4" stroke-width="0.7"/><defs><linearGradient id="g1" x1="40" y1="10" x2="160" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#efe7db"/><stop offset="1" stop-color="#f8f4ee"/></linearGradient></defs></svg>
+    </div>
+    <div class="petal bottom-left">
+      <svg viewBox="0 0 200 260" fill="none"><path d="M100 10C60 60 30 120 40 180C46 214 70 240 100 250C130 240 154 214 160 180C170 120 140 60 100 10Z" fill="url(#g2)" stroke="#c9b8a4" stroke-width="1"/><path d="M100 250V60" stroke="#c9b8a4" stroke-width="0.7"/><defs><linearGradient id="g2" x1="40" y1="10" x2="160" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#f8f4ee"/><stop offset="1" stop-color="#efe7db"/></linearGradient></defs></svg>
+    </div>
+    <div class="hero-title">Мерейлі мереке</div>
+    <div class="hero-name">Мақсат</div>
+    <div class="hero-age">50 ЖАС МЕРЕЙТОЙЫ</div>
+    <div class="divider"></div>
+    <p style="max-width:320px;">Сізді өмірдің осы асқар асуын бірге тойлауға шақырамыз</p>
+    <div class="scroll-hint">⌄⌄</div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section id="calendar-section">
+    <div class="petal bottom-right-small">
+      <svg viewBox="0 0 200 260" fill="none"><path d="M100 10C60 60 30 120 40 180C46 214 70 240 100 250C130 240 154 214 160 180C170 120 140 60 100 10Z" fill="#f4eee5" stroke="#c9b8a4" stroke-width="1"/></svg>
+    </div>
+    <h2 class="script">Той салтанаты:</h2>
+    <div class="eyebrow" style="margin-bottom:22px; font-style:italic;">16 қазан 2026 жыл</div>
+    <table class="calendar">
+      <thead>
+        <tr><th>ДС</th><th>СС</th><th>СР</th><th>БС</th><th>ЖМ</th><th>СН</th><th>ЖК</th></tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+        <tr><td>12</td><td>13</td><td>14</td><td>15</td><td class="highlight"><span>16</span></td><td>17</td><td>18</td></tr>
+        <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+        <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="time-big">16:00</div>
+  </section>
+
+  <!-- ============ HOSTS / MESSAGE ============ -->
+  <section id="hosts">
+    <div class="petal top-right">
+      <svg viewBox="0 0 200 260" fill="none"><path d="M100 10C60 60 30 120 40 180C46 214 70 240 100 250C130 240 154 214 160 180C170 120 140 60 100 10Z" fill="#f4eee5" stroke="#c9b8a4" stroke-width="1"/></svg>
+    </div>
+    <div class="eyebrow">Той иелері</div>
+    <h2 class="script" style="margin-bottom:30px;">Мақсат — Меңтай</h2>
+    <p>Ардақты ағайын-туыс, бауырлар, сыйлас құрдастар мен әріптестер!</p>
+    <p>Адам өмірінің асуы, кемелденген шағы — 50 жас мерейтойына орай жайылған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!</p>
+    <p>Өмір жолында жинаған тәжірибесі мен қуанышын сіздермен бөлісіп, той қуанышын бірге бөлісу біз үшін үлкен мәртебе.</p>
+  </section>
+
+  <!-- ============ VENUE ============ -->
+  <section id="venue">
+    <div class="petal bottom-left">
+      <svg viewBox="0 0 200 260" fill="none"><path d="M100 10C60 60 30 120 40 180C46 214 70 240 100 250C130 240 154 214 160 180C170 120 140 60 100 10Z" fill="#f4eee5" stroke="#c9b8a4" stroke-width="1"/></svg>
+    </div>
+    <h3 class="script">Мекен-жайымыз:</h3>
+    <p style="text-transform:uppercase; letter-spacing:0.03em;">Малайсары батыр көшесі, 11/5<br>«Арнау» мейрамханасы</p>
+    <a class="pill-btn" href="https://2gis.kz/search/Малайсары%20батыр%20көшесі%2011/5" target="_blank" rel="noopener">Картаға өту</a>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section id="rsvp">
+    <div class="petal top-left-small">
+      <svg viewBox="0 0 200 260" fill="none"><path d="M100 10C60 60 30 120 40 180C46 214 70 240 100 250C130 240 154 214 160 180C170 120 140 60 100 10Z" fill="#f4eee5" stroke="#c9b8a4" stroke-width="1"/></svg>
+    </div>
+    <h3 class="script">Сауалнама</h3>
+    <p style="text-transform:uppercase; font-size:15px; letter-spacing:0.04em; margin-bottom:30px;">Тойға қатысуыңызды растауыңызды сұраймыз!</p>
+    <form id="rsvp-form">
+      <div class="field">
+        <label for="full-name">Аты-жөніңіз</label>
+        <input type="text" id="full-name" name="fullName" required>
+      </div>
+      <div class="field">
+        <label for="guest-name">Жұбайыңыздың аты-жөні</label>
+        <input type="text" id="guest-name" name="guestName">
+      </div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="attendance" value="Әрине, келемін" required> Әрине, келемін</label>
+        <label class="radio-option"><input type="radio" name="attendance" value="Жұбайыммен барамын"> Жұбайыммен барамын</label>
+        <label class="radio-option"><input type="radio" name="attendance" value="Өкінішке орай, келе алмаймын"> Өкінішке орай, келе алмаймын</label>
+      </div>
+      <button type="submit" class="submit-btn" id="submit-btn">Жіберу</button>
+      <div class="status-msg" id="status-msg"></div>
+    </form>
+  </section> 
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section id="countdown">
+    <div class="petal top-left-small">
+      <svg viewBox="0 0 200 260" fill="none"><path d="M100 10C60 60 30 120 40 180C46 214 70 240 100 250C130 240 154 214 160 180C170 120 140 60 100 10Z" fill="#f4eee5" stroke="#c9b8a4" stroke-width="1"/></svg>
+    </div>
+    <h2 class="script">Тойға дейін:</h2>
+    <div class="countdown">
+      <div class="cd-item"><div class="cd-circle" id="cd-days">00</div><div class="cd-label">күн</div></div>
+      <div class="cd-item"><div class="cd-circle" id="cd-hours">00</div><div class="cd-label">сағат</div></div>
+      <div class="cd-item"><div class="cd-circle" id="cd-mins">00</div><div class="cd-label">минут</div></div>
+      <div class="cd-item"><div class="cd-circle" id="cd-secs">00</div><div class="cd-label">секунд</div></div>
+    </div>
+  </section>
+
+  <div class="watermark">author Dara</div>
+  <footer>Сайт-шақырту дизайнын жасаған</footer>
+</div>
+
+<script>
+  // ---------- Countdown ----------
+  const targetDate = new Date("2026-10-16T16:00:00");
+
+  function updateCountdown(){
+    const now = new Date();
+    let diff = targetDate - now;
+    if(diff < 0) diff = 0;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const mins = Math.floor((diff / (1000*60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ---------- RSVP -> Telegram Bot API ----------
+  // Replace these two constants with your own bot token and chat id.
+  const TELEGRAM_BOT_TOKEN = "8813752882:AAHwbay0k6HBVsLznZu3HODcXHpyYDsCheA";
+  const TELEGRAM_CHAT_ID   = "2044702535";
+
+  const form = document.getElementById('rsvp-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const statusMsg = document.getElementById('status-msg');
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    const fullName = document.getElementById('full-name').value.trim();
+    const guestName = document.getElementById('guest-name').value.trim();
+    const attendanceEl = form.querySelector('input[name="attendance"]:checked');
+
+    if(!fullName || !attendanceEl){
+      statusMsg.textContent = "Барлық міндетті өрістерді толтырыңыз.";
+      return;
+    }
+
+    const attendance = attendanceEl.value;
+    const text =
+      `🎉 Жаңа сауалнама (Мақсат - 50 жас)\n` +
+      `Аты-жөні: ${fullName}\n` +
+      (guestName ? `Жұбайының аты-жөні: ${guestName}\n` : ``) +
+      `Жауабы: ${attendance}`;
+
+    submitBtn.disabled = true;
+    statusMsg.textContent = "Жіберілуде...";
+
+    try {
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: text
+        })
+      });
+
+      if(!response.ok) throw new Error("Telegram API error");
+
+      statusMsg.textContent = "Рахмет! Жауабыңыз қабылданды.";
+      form.reset();
+    } catch(err){
+      console.error(err);
+      statusMsg.textContent = "Қате шықты, қайталап көріңіз.";
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
