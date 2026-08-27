@@ -1,319 +1,317 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мақсат - 50 жас</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --brown-dark:#5C4033;
-    --brown-mid:#6E5343;
-    --brown-soft:#8a7160;
-    --cream:#FBF8F3;
-    --cream-2:#F5EFE6;
-    --line:#d9cdbd;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мақсат - 50 жас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown-dark: #5C4033;
+      --brown-mid: #6E5343;
+      --brown-soft: #8a7160;
+      --cream: #FBF8F3;
+      --cream-2: #F5EFE6;
+      --line: #d9cdbd;
+    }
 
-  *{box-sizing:border-box;}
+    * { box-sizing: border-box; }
 
-  html,body{
-    margin:0;
-    padding:0;
-    background:var(--cream);
-    color:var(--brown-dark);
-    font-family:'Cormorant Garamond', serif;
-    overflow-x:hidden;
-  }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--brown-dark);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
 
-  .page{
-    max-width:520px;
-    margin:0 auto;
-    position:relative;
-    min-height:100vh;
-    background:
-      radial-gradient(ellipse at 85% 8%, rgba(140,110,85,0.06), transparent 45%),
-      radial-gradient(ellipse at 10% 95%, rgba(140,110,85,0.06), transparent 45%),
-      var(--cream);
-  }
+    .page {
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 85% 8%, rgba(140,110,85,0.06), transparent 45%),
+        radial-gradient(ellipse at 10% 95%, rgba(140,110,85,0.06), transparent 45%),
+        var(--cream);
+    }
 
-  section{
-    position:relative;
-    padding:70px 32px;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    overflow:hidden;
-  }
+    section {
+      position: relative;
+      padding: 70px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
 
-  /* ---------- Floral corner decorations (calla-lily style petals) ---------- */
-  .petal{
-    position:absolute;
-    opacity:0.9;
-    pointer-events:none;
-    z-index:0;
-  }
-  .petal svg{ display:block; width:100%; height:100%; }
+    /* ---------- Floral corner decorations ---------- */
+    .petal {
+      position: absolute;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .petal svg { display: block; width: 100%; height: 100%; }
 
-  .petal.top-right{ top:-40px; right:-60px; width:230px; height:300px; transform:rotate(8deg); }
-  .petal.bottom-left{ bottom:-50px; left:-70px; width:220px; height:290px; transform:rotate(-172deg); }
-  .petal.top-left-small{ top:-20px; left:-40px; width:130px; height:170px; transform:rotate(-25deg); opacity:0.6;}
-  .petal.bottom-right-small{ bottom:-30px; right:-30px; width:150px; height:190px; transform:rotate(160deg); opacity:0.6;}
+    .petal.top-right { top: -40px; right: -60px; width: 230px; height: 300px; transform: rotate(8deg); }
+    .petal.bottom-left { bottom: -50px; left: -70px; width: 220px; height: 290px; transform: rotate(-172deg); }
+    .petal.top-left-small { top: -20px; left: -40px; width: 130px; height: 170px; transform: rotate(-25deg); opacity: 0.6; }
+    .petal.bottom-right-small { bottom: -30px; right: -30px; width: 150px; height: 190px; transform: rotate(160deg); opacity: 0.6; }
 
-  section > *{ position:relative; z-index:1; }
+    section > * { position: relative; z-index: 1; }
 
-  /* ---------- Typography ---------- */
-  .script{
-    font-family:'Pinyon Script', cursive;
-    color:var(--brown-dark);
-    line-height:1.25;
-  }
+    /* ---------- Typography ---------- */
+    .script {
+      font-family: 'Pinyon Script', cursive;
+      color: var(--brown-dark);
+      line-height: 1.25;
+    }
 
-  .eyebrow{
-    font-family:'Playfair Display', serif;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    font-size:13px;
-    color:var(--brown-soft);
-    margin-bottom:6px;
-  }
+    .eyebrow {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--brown-soft);
+      margin-bottom: 6px;
+    }
 
-  h1.script{ font-size:52px; margin:0 0 8px; }
-  h2.script{ font-size:44px; margin:0 0 18px; }
-  h3.script{ font-size:34px; margin:0 0 14px; }
+    h1.script { font-size: 52px; margin: 0 0 8px; }
+    h2.script { font-size: 44px; margin: 0 0 18px; }
+    h3.script { font-size: 34px; margin: 0 0 14px; }
 
-  p{
-    font-size:19px;
-    line-height:1.65;
-    margin:0 0 14px;
-    color:#4a3a30;
-  }
+    p {
+      font-size: 19px;
+      line-height: 1.65;
+      margin: 0 0 14px;
+      color: #4a3a30;
+    }
 
-  .divider{
-    width:56px;
-    height:1px;
-    background:var(--brown-soft);
-    margin:22px auto;
-    opacity:0.6;
-  }
+    .divider {
+      width: 56px;
+      height: 1px;
+      background: var(--brown-soft);
+      margin: 22px auto;
+      opacity: 0.6;
+    }
 
-  /* ---------- Hero ---------- */
-  .hero-title{
-    font-family:'Playfair Display', serif;
-    font-style:italic;
-    font-weight:500;
-    font-size:15px;
-    letter-spacing:0.3em;
-    text-transform:uppercase;
-    color:var(--brown-soft);
-    margin-bottom:26px;
-  }
-  .hero-name{
-    font-family:'Pinyon Script', cursive;
-    font-size:64px;
-    color:var(--brown-dark);
-    margin:0 0 6px;
-  }
-  .hero-age{
-    font-family:'Playfair Display', serif;
-    font-size:22px;
-    letter-spacing:0.08em;
-    color:var(--brown-mid);
-    margin-bottom:30px;
-  }
-  .scroll-hint{
-    margin-top:40px;
-    font-size:24px;
-    color:var(--brown-soft);
-    animation:bob 2.2s ease-in-out infinite;
-  }
-  @keyframes bob{
-    0%,100%{ transform:translateY(0); opacity:0.55; }
-    50%{ transform:translateY(8px); opacity:1; }
-  }
+    /* ---------- Hero ---------- */
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--brown-soft);
+      margin-bottom: 26px;
+    }
+    .hero-name {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 64px;
+      color: var(--brown-dark);
+      margin: 0 0 6px;
+    }
+    .hero-age {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: var(--brown-mid);
+      margin-bottom: 30px;
+    }
+    .scroll-hint {
+      margin-top: 40px;
+      font-size: 24px;
+      color: var(--brown-soft);
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
 
-  /* ---------- Countdown ---------- */
-  .countdown{
-    display:flex;
-    gap:18px;
-    justify-content:center;
-    margin:26px 0 8px;
-  }
-  .cd-item{ display:flex; flex-direction:column; align-items:center; }
-  .cd-circle{
-    width:58px;
-    height:58px;
-    border:1px solid var(--brown-soft);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family:'Playfair Display', serif;
-    font-size:20px;
-    color:var(--brown-dark);
-    background:rgba(255,255,255,0.4);
-  }
-  .cd-label{
-    margin-top:8px;
-    font-size:13px;
-    letter-spacing:0.05em;
-    color:var(--brown-soft);
-  }
+    /* ---------- Countdown ---------- */
+    .countdown {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      margin: 26px 0 8px;
+    }
+    .cd-item { display: flex; flex-direction: column; align-items: center; }
+    .cd-circle {
+      width: 58px;
+      height: 58px;
+      border: 1px solid var(--brown-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--brown-dark);
+      background: rgba(255,255,255,0.4);
+    }
+    .cd-label {
+      margin-top: 8px;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--brown-soft);
+    }
 
-  /* ---------- Calendar ---------- */
-  .calendar{
-    width:100%;
-    max-width:340px;
-    border-collapse:collapse;
-    margin:6px auto 0;
-    font-family:'Playfair Display', serif;
-  }
-  .calendar th{
-    font-size:13px;
-    font-weight:500;
-    color:var(--brown-mid);
-    padding-bottom:10px;
-    letter-spacing:0.05em;
-  }
-  .calendar td{
-    padding:8px 0;
-    font-size:16px;
-    color:#5a4c40;
-  }
-  .calendar td.highlight{
-    position:relative;
-  }
-  .calendar td.highlight span{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:34px;
-    height:34px;
-    border:1px solid var(--brown-dark);
-    border-radius:50%;
-  }
-  .time-big{
-    font-family:'Cormorant Garamond', serif;
-    font-style:italic;
-    font-size:26px;
-    color:var(--brown-soft);
-    margin-top:26px;
-  }
+    /* ---------- Calendar ---------- */
+    .calendar {
+      width: 100%;
+      max-width: 340px;
+      border-collapse: collapse;
+      margin: 6px auto 0;
+      font-family: 'Playfair Display', serif;
+    }
+    .calendar th {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      padding-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+    .calendar td {
+      padding: 8px 0;
+      font-size: 16px;
+      color: #5a4c40;
+    }
+    .calendar td.highlight { position: relative; }
+    .calendar td.highlight span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--brown-dark);
+      border-radius: 50%;
+    }
+    .time-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 26px;
+      color: var(--brown-soft);
+      margin-top: 26px;
+    }
 
-  /* ---------- Venue / map ---------- */
-  .pill-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    background:var(--brown-mid);
-    color:#fff;
-    border:none;
-    padding:13px 30px;
-    border-radius:25px;
-    font-family:'Playfair Display', serif;
-    font-size:13px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    text-decoration:none;
-    margin-top:20px;
-    cursor:pointer;
-    transition:transform .2s ease, box-shadow .2s ease;
-    box-shadow:0 4px 14px rgba(94,64,51,0.25);
-  }
-  .pill-btn:hover{ transform:translateY(-2px); }
+    /* ---------- Venue / Map ---------- */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brown-mid);
+      color: #fff;
+      border: none;
+      padding: 13px 30px;
+      border-radius: 25px;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 4px 14px rgba(94,64,51,0.25);
+    }
+    .pill-btn:hover { transform: translateY(-2px); }
 
-  /* ---------- RSVP form ---------- */
-  form{ width:100%; max-width:360px; }
-  .field{ text-align:left; margin-bottom:20px; }
-  .field label{
-    display:block;
-    font-family:'Playfair Display', serif;
-    font-size:12.5px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--brown-mid);
-    margin-bottom:8px;
-  }
-  .field input[type="text"]{
-    width:100%;
-    padding:13px 18px;
-    border:1px solid var(--brown-soft);
-    border-radius:20px;
-    background:rgba(255,255,255,0.6);
-    font-family:'Cormorant Garamond', serif;
-    font-size:17px;
-    color:var(--brown-dark);
-    outline:none;
-  }
-  .field input[type="text"]:focus{
-    border-color:var(--brown-dark);
-    box-shadow:0 0 0 3px rgba(92,64,51,0.08);
-  }
-  .radio-group{ text-align:left; margin-bottom:26px; }
-  .radio-option{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:10px 0;
-    font-size:16px;
-    color:#4a3a30;
-    cursor:pointer;
-  }
-  .radio-option input{ accent-color:var(--brown-dark); width:16px; height:16px; }
-  .submit-btn{
-    width:100%;
-    background:var(--brown-mid);
-    color:#fff;
-    border:none;
-    padding:15px 0;
-    border-radius:25px;
-    font-family:'Playfair Display', serif;
-    font-size:14px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    cursor:pointer;
-    transition:transform .2s ease;
-  }
-  .submit-btn:hover{ transform:translateY(-2px); }
-  .submit-btn:disabled{ opacity:0.6; cursor:default; transform:none; }
+    /* ---------- RSVP Form ---------- */
+    form { width: 100%; max-width: 360px; }
+    .field { text-align: left; margin-bottom: 20px; }
+    .field label {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      margin-bottom: 8px;
+    }
+    .field input[type="text"] {
+      width: 100%;
+      padding: 13px 18px;
+      border: 1px solid var(--brown-soft);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.6);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--brown-dark);
+      outline: none;
+    }
+    .field input[type="text"]:focus {
+      border-color: var(--brown-dark);
+      box-shadow: 0 0 0 3px rgba(92,64,51,0.08);
+    }
+    .radio-group { text-align: left; margin-bottom: 26px; }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 16px;
+      color: #4a3a30;
+      cursor: pointer;
+    }
+    .radio-option input { accent-color: var(--brown-dark); width: 16px; height: 16px; }
+    .submit-btn {
+      width: 100%;
+      background: var(--brown-mid);
+      color: #fff;
+      border: none;
+      padding: 15px 0;
+      border-radius: 25px;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .2s ease;
+    }
+    .submit-btn:hover { transform: translateY(-2px); }
+    .submit-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
 
-  .status-msg{
-    margin-top:16px;
-    font-size:15px;
-    min-height:20px;
-    color:var(--brown-mid);
-  }
+    .status-msg {
+      margin-top: 16px;
+      font-size: 15px;
+      min-height: 20px;
+      color: var(--brown-mid);
+    }
 
-  footer{
-    text-align:center;
-    padding:26px 20px 34px;
-    font-size:12px;
-    letter-spacing:0.05em;
-    color:#b3a494;
-  }
+    footer {
+      text-align: center;
+      padding: 26px 20px 34px;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: #b3a494;
+    }
 
-  .watermark{
-    text-align:center;
-    padding:0 20px 30px;
-    font-family:'Cormorant Garamond', serif;
-    font-style:italic;
-    font-size:13px;
-    letter-spacing:0.08em;
-    color:#c3b3a1;
-  }
+    .watermark {
+      text-align: center;
+      padding: 0 20px 30px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #c3b3a1;
+    }
 
-  @media (max-width:380px){
-    h1.script{ font-size:42px; }
-    .hero-name{ font-size:52px; }
-    .cd-circle{ width:48px; height:48px; font-size:17px; }
-    .countdown{ gap:10px; }
-  }
-</style>
+    @media (max-width:380px) {
+      h1.script { font-size: 42px; }
+      .hero-name { font-size: 52px; }
+      .cd-circle { width: 48px; height: 48px; font-size: 17px; }
+      .countdown { gap: 10px; }
+    }
+  </style>
 </head>
 <body>
 <div class="page">
@@ -414,51 +412,49 @@
   // ---------- Countdown ----------
   const targetDate = new Date("2026-10-16T16:00:00");
 
-  function updateCountdown(){
+  function updateCountdown() {
     const now = new Date();
     let diff = targetDate - now;
-    if(diff < 0) diff = 0;
+    if (diff < 0) diff = 0;
 
-    const days = Math.floor(diff / (1000*60*60*24));
-    const hours = Math.floor((diff / (1000*60*60)) % 24);
-    const mins = Math.floor((diff / (1000*60)) % 60);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
     const secs = Math.floor((diff / 1000) % 60);
 
-    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
-    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
-    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
-    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+    document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
   // ---------- RSVP -> Telegram Bot API ----------
-  // Replace these two constants with your own bot token and chat id.
-  const TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
-  const TELEGRAM_CHAT_ID   = "YOUR_CHAT_ID_HERE";
+  const TELEGRAM_BOT_TOKEN = "8813752882:AAHwbay0k6HBVsLznZu3HODcXHpyYDsCheA";
+  const TELEGRAM_CHAT_ID   = "2044702535";
 
   const form = document.getElementById('rsvp-form');
   const submitBtn = document.getElementById('submit-btn');
   const statusMsg = document.getElementById('status-msg');
 
-  form.addEventListener('submit', async function(e){
+  form.addEventListener('submit', async function(e) {
     e.preventDefault();
 
     const fullName = document.getElementById('full-name').value.trim();
     const guestName = document.getElementById('guest-name').value.trim();
     const attendanceEl = form.querySelector('input[name="attendance"]:checked');
 
-    if(!fullName || !attendanceEl){
+    if (!fullName || !attendanceEl) {
       statusMsg.textContent = "Барлық міндетті өрістерді толтырыңыз.";
       return;
     }
 
     const attendance = attendanceEl.value;
-    const text =
-      `🎉 Жаңа сауалнама (Мақсат - 50 жас)\n` +
-      `Аты-жөні: ${fullName}\n` +
-      (guestName ? `Жұбайының аты-жөні: ${guestName}\n` : ``) +
-      `Жауабы: ${attendance}`;
+    const text = `🎉 Жаңа сауалнама (Мақсат - 50 жас)\n` +
+                 `Аты-жөні: ${fullName}\n` +
+                 (guestName ? `Жұбайының аты-жөні: ${guestName}\n` : '') +
+                 `Жауабы: ${attendance}`;
 
     submitBtn.disabled = true;
     statusMsg.textContent = "Жіберілуде...";
@@ -474,11 +470,11 @@
         })
       });
 
-      if(!response.ok) throw new Error("Telegram API error");
+      if (!response.ok) throw new Error("Telegram API error");
 
       statusMsg.textContent = "Рахмет! Жауабыңыз қабылданды.";
       form.reset();
-    } catch(err){
+    } catch(err) {
       console.error(err);
       statusMsg.textContent = "Қате шықты, қайталап көріңіз.";
     } finally {
